@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://c4v7pumoohku5" path="res://AttackHandler.cs" id="1_4qajk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_k1imy"]
-size = Vector2(23, 42)
+size = Vector2(31, 42)
 
 [node name="MeleeBase" type="Area2D"]
 script = ExtResource("1_4qajk")
 
 [node name="HurtBox" type="CollisionShape2D" parent="."]
-position = Vector2(11.5, 0)
+position = Vector2(15.5, 0)
 shape = SubResource("RectangleShape2D_k1imy")
 disabled = true
 debug_color = Color(1, 0.0141039, 0.00320243, 0.42)

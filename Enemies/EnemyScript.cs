@@ -7,6 +7,8 @@ public partial class EnemyScript : CharacterBody2D
 	float health;
 	[Export]
 	int damage;
+	[Export]
+	string attackType;
 	public float Speed = 50.0f;
 	public float angularVelocity = (float)(Math.PI)/3;
 	public bool wandering = true;
@@ -45,6 +47,7 @@ public partial class EnemyScript : CharacterBody2D
 				break;
             }
         }
+		hurtBox.Disabled = true;
     }
 
 	public override void _PhysicsProcess(double delta)
@@ -61,9 +64,12 @@ public partial class EnemyScript : CharacterBody2D
                 {
 					OnWanderCDTimeout();
                 }
+				Speed = 50;
 				break;
 			case State.PLAYER_SEEN:
 				direction = playerDirection;
+				angularVelocity *= 3;
+				Speed = 100;
 				break;
 			case State.PLAYER_IN_A_RANGE:
 				direction = playerDirection;
@@ -71,16 +77,15 @@ public partial class EnemyScript : CharacterBody2D
 				Speed = 0;
 				break;
 			case State.ATTACKING:
-				angularVelocity = 0;
+				angularVelocity /= 2;
 				Speed = 0;
                 if (!isAttacking)
                 {
 					isAttacking = true;
-					PlayAnimation("Attack - Fists");
+					PlayAnimation(attackType);
 					AttackCD.Start();
-					hurtBox.Disabled = false;   
                 }
-				isAttacking = false;
+				
 				break;
 			case State.STUNNED:
 				Speed = 0;
@@ -103,7 +108,6 @@ public partial class EnemyScript : CharacterBody2D
 			wandering = true;
 			Random rand = new();
 			direction = new Vector2((float)rand.NextDouble()*2-1, (float)rand.NextDouble()*2-1).Normalized();
-			Speed = 25.0f;
 			WanderCD.WaitTime = rand.Next(1, 5);
 			WanderCD.Start(rand.Next(3,7));
 		}
@@ -114,11 +118,14 @@ public partial class EnemyScript : CharacterBody2D
 		GD.Print("Enter Attacking");
 		isAttacking = true;
 		currentState = State.ATTACKING;
+		
     }
 	public void OnSightEntered(Node2D body)
     {
 		if(body is Player)
         {
+			wandering = false;
+			WanderCD.Stop();
 			if(currentState == State.PLAYER_HIDDEN)
 			{
 				GD.Print("Player Found");
@@ -138,9 +145,8 @@ public partial class EnemyScript : CharacterBody2D
 	{
 		if(body is Player)
         {
-			OnAttackCDTimeout();
+			currentState = State.PLAYER_IN_A_RANGE;
 			GD.Print("Player in range");
-			// currentState = State.PLAYER_IN_A_RANGE;
 		}
 	}
 	public void OnAttackAreaExited(Node2D body)
@@ -148,8 +154,8 @@ public partial class EnemyScript : CharacterBody2D
 		if(body is Player)
         {
 			GD.Print("Player out of range");
-			currentState = State.PLAYER_SEEN;
 			AttackCD.Stop();
+			currentState = State.PLAYER_SEEN;
 		}
     }
 
@@ -160,7 +166,7 @@ public partial class EnemyScript : CharacterBody2D
             player.TakeDamage(damage);
         }
     }
-
+	// Animation playing function
 	public void PlayAnimation(string aName)
     {
         if(animationPlayer != null)
@@ -171,10 +177,13 @@ public partial class EnemyScript : CharacterBody2D
 	// Switching off attack
 	public void OnAnimationFinished(string aName)
     {
-		isAttacking = false;
-		hurtBox.Disabled = true;
-		currentState = State.PLAYER_IN_A_RANGE;
-        //PlayAnimation("Idle");
+        if (aName.Contains("Attack"))
+        {
+			isAttacking = false;
+			currentState = State.PLAYER_IN_A_RANGE;
+			GD.Print("AnimFinished");
+			//PlayAnimation("Idle");
+        }
     }
 	public void TakeDamage(int damage)
     {
