@@ -5,10 +5,9 @@ public partial class Stun : State
 {
 	[Export]
 	Player player;
-	Timer attackCD;
 	public override void Enter()
     {
-		GD.Print("enter Attack");
+		GD.Print("Stun");
 		player.Attack();
 		player.PlayAnimation("Stun");
 		// player.QueueAnimation("Idle");
@@ -17,8 +16,7 @@ public partial class Stun : State
 
     public override void Exit()
     {
-		GD.Print("exit Attack");
-		player.weaponHolder.weaponBase.disableHurtBox(true);
+		GD.Print("Not Stun");
     }
 
 	public override void PhysicsUpdate(double delta)

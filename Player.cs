@@ -1,8 +1,11 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class Player : CharacterBody2D
 {
+	public List<string> attackList = new();
+	public int currentAttack = 0;
 	public float Accel = 100.0f;
 	public float Limit = 0;
 	public float Speed = 0;
@@ -16,6 +19,18 @@ public partial class Player : CharacterBody2D
     {
         attackCD = GetNode<Timer>("AttackCD");
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
+		foreach(string anim in animationPlayer.GetAnimationList())
+        {
+            if (anim.Contains("Attack"))
+            {
+                attackList.Add(anim); // Collecting all attack animations
+            }
+        }
+		foreach(string str in attackList)
+        {
+            GD.Print($"{str}:{currentAttack}");
+			currentAttack ++;
+        }
     }
 
     public override void _PhysicsProcess(double delta)
@@ -59,7 +74,7 @@ public partial class Player : CharacterBody2D
 	public void Attack()
     {
         attackCD.Start();
-		weaponHolder.weaponBase.disableHurtBox(false);
+		PlayAnimation(attackList[currentAttack]);
     }
 	// Damage function
 	public void TakeDamage(int damage)
