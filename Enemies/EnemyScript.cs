@@ -5,6 +5,8 @@ using System.Collections;
 public partial class EnemyScript : CharacterBody2D
 {
 	[Export]
+	public int points;
+	[Export]
 	float health;
 	[Export]
 	int damage;
@@ -72,7 +74,7 @@ public partial class EnemyScript : CharacterBody2D
 			case State.PLAYER_SEEN:
 				direction = playerDirection;
 				angularVelocity *= 3;
-				Speed = 100;
+				Speed = 300;
 				break;
 			case State.PLAYER_IN_A_RANGE:
 				direction = playerDirection;
@@ -84,8 +86,10 @@ public partial class EnemyScript : CharacterBody2D
                 }
 				break;
 			case State.ATTACKING:
+				direction = playerDirection;
 				angularVelocity /= 2;
-				Speed = 0;
+				Speed = -(float)(Math.Round((player.GlobalPosition - GlobalPosition).Length()*4)/10);
+				GD.Print(Speed);
                 if (!isAttacking)
                 {
 					isAttacking = true;
@@ -93,7 +97,6 @@ public partial class EnemyScript : CharacterBody2D
 					PlayAnimation(attackType);
 					AttackCD.Start();
                 }
-				
 				break;
 			case State.STUNNED:
 				Speed = 0;
@@ -124,7 +127,6 @@ public partial class EnemyScript : CharacterBody2D
 	public void OnAttackCDTimeout()
 	{
 		canAttack = true;
-		GD.Print("Attack ready");
     }
 	public void OnSightEntered(Node2D body)
     {
@@ -134,7 +136,6 @@ public partial class EnemyScript : CharacterBody2D
 			WanderCD.Stop();
 			if(currentState == State.PLAYER_HIDDEN)
 			{
-				GD.Print("Player Found");
 				currentState = State.PLAYER_SEEN;
 			}
         }
@@ -143,7 +144,6 @@ public partial class EnemyScript : CharacterBody2D
 	{
 		if(body is Player)
         {
-			GD.Print("Player Hidden");
 			currentState = State.PLAYER_HIDDEN; 
         }
 	}
@@ -153,7 +153,6 @@ public partial class EnemyScript : CharacterBody2D
         {
 			playerInRange = true;
 			currentState = State.PLAYER_IN_A_RANGE;
-			GD.Print("Player in range");
 		}
 	}
 	public void OnAttackAreaExited(Node2D body)
@@ -161,7 +160,6 @@ public partial class EnemyScript : CharacterBody2D
 		if(body is Player)
         {
 			playerInRange = false;
-			GD.Print("Player out of range");
 			isAttacking = false;
 			currentState = State.PLAYER_SEEN;
 		}

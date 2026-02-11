@@ -9,14 +9,12 @@ public partial class Run : State
 	public override void Enter()
 	{
 		// Play running animation
-		player.PlayAnimation("Idle");
+		player.PlayAnimation("Run");
 		player.Limit = 500;
-		GD.Print("enter Run");
     }
 
     public override void Exit()
     {
-		GD.Print("exit Run");
     }
 
 	public override void PhysicsUpdate(double delta)
@@ -27,10 +25,6 @@ public partial class Run : State
 		velocity = direction * player.Speed;
 		player.Velocity = velocity;
 		player.MoveAndSlide();
-		if (!Input.IsActionPressed("Sprint"))
-		{
-			EmitSignal(State.SignalName.Transitioned, this, "Walk");
-		}
     }
 
 
@@ -39,6 +33,10 @@ public partial class Run : State
 		if (!Input.IsActionPressed("Sprint"))
 		{
 			EmitSignal(State.SignalName.Transitioned, this, "Walk");
+		}
+		if (Input.IsActionJustPressed("Attack"))
+		{
+			EmitSignal(State.SignalName.Transitioned, this, "Attack");
 		}
     }
 

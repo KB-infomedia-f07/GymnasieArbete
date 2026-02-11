@@ -22,10 +22,6 @@ public partial class Walk : State
 		Vector2 velocity = direction * player.Speed;
 		player.Velocity = velocity;
 		player.MoveAndSlide();
-		if (Input.IsActionPressed("Sprint"))
-		{
-			EmitSignal(State.SignalName.Transitioned, this, "Run");
-		}
     }
 
 	public override void Update(double delta)

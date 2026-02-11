@@ -8,7 +8,6 @@ public partial class Stun : State
 	public override void Enter()
     {
 		GD.Print("Stun");
-		player.Attack();
 		player.PlayAnimation("Stun");
 		// player.QueueAnimation("Idle");
 		

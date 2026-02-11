@@ -1,17 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://c5mldxhkinttq"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cr4wk"]
-size = Vector2(880, 750)
+[gd_scene format=3 uid="uid://c5mldxhkinttq"]
 
 [node name="CamPosition" type="Marker2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 position_smoothing_enabled = true
 rotation_smoothing_enabled = true
-
-[node name="Area2D" type="Area2D" parent="."]
-collision_layer = 8
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
-shape = SubResource("RectangleShape2D_cr4wk")

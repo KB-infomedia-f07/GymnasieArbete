@@ -25,10 +25,10 @@ public partial class AttackHandler : Area2D
         {
             GD.Print("Hit");
 			Enemy.TakeDamage(10);
-			if(rand.Next(1,4) == 1)
-            {
-                Enemy.Stun();
-            }
+			// if(rand.Next(1,4) == 1)
+            // {
+            //     Enemy.Stun();
+            // }
         }
     }
 	

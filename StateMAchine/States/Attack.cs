@@ -8,17 +8,21 @@ public partial class Attack : State
 	Timer attackCD;
 	public override void Enter()
     {
-		// GD.Print("enter Attack");
-		player.Attack();
-		player.PlayAnimation("Attack - Fists");
-		// player.QueueAnimation("Idle");
+		GD.Print("enter Attack");
+		if (player.chargeTime == 3)
+        {
+			player.PlayAnimation(player.attackList[player.currentAttack + 1]);
+        }
+        else
+        {
+            player.PlayAnimation(player.attackList[player.currentAttack]);
+        }
 		
     }
 
     public override void Exit()
     {
-		// GD.Print("exit Attack");
-		player.weaponHolder.weaponBase.disableHurtBox(true);
+		GD.Print("exit Attack");
     }
 
 	public override void PhysicsUpdate(double delta)

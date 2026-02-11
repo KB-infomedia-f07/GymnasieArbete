@@ -1,7 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://dw2wwabaes2us"]
+[gd_scene load_steps=13 format=3 uid="uid://dw2wwabaes2us"]
 
-[ext_resource type="Script" uid="uid://cm70cdkwlqfus" path="res://Enemies/EnemyScript.cs" id="1_unw8j"]
-[ext_resource type="Texture2D" uid="uid://dgxpoixrd3wmr" path="res://icon.svg" id="2_t1fru"]
+[ext_resource type="Script" uid="uid://cm70cdkwlqfus" path="res://Enemies/EnemyScript.cs" id="1_vxl1t"]
+[ext_resource type="Texture2D" uid="uid://dgxpoixrd3wmr" path="res://icon.svg" id="2_37kot"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_t1fru"]
 radius = 31.3847
@@ -12,33 +12,6 @@ radius = 400.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_unw8j"]
 radius = 29.0
 height = 86.0
-
-[sub_resource type="Animation" id="Animation_unw8j"]
-resource_name = "Attack - Fists"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0.780742, 0.00184726, 0.940114, 1), Color(0.952941, 0.0745098, 0.00392157, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DamageArea/HurtBox:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
-}
 
 [sub_resource type="Animation" id="Animation_t1fru"]
 length = 0.001
@@ -67,25 +40,65 @@ tracks/1/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_jgmyh"]
+resource_name = "Attack - Lunge"
+
+[sub_resource type="Animation" id="Animation_se8eh"]
+resource_name = "Attack - Strike"
+
+[sub_resource type="Animation" id="Animation_unw8j"]
+resource_name = "Attack - Swing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.780742, 0.00184726, 0.940114, 1), Color(0.952941, 0.0745098, 0.00392157, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/HurtBox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_0g5x4"]
+resource_name = "Attack - Throw"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jgmyh"]
 _data = {
-&"Attack - Fists": SubResource("Animation_unw8j"),
+&"Attack - Lunge": SubResource("Animation_jgmyh"),
+&"Attack - Strike": SubResource("Animation_se8eh"),
+&"Attack - Swing": SubResource("Animation_unw8j"),
+&"Attack - Throw": SubResource("Animation_0g5x4"),
 &"RESET": SubResource("Animation_t1fru")
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_unw8j"]
 size = Vector2(37, 60)
 
-[node name="Enemy" type="CharacterBody2D"]
-script = ExtResource("1_unw8j")
-health = 100.0
-attackType = "Attack - Fists"
+[node name="Straggler" type="CharacterBody2D"]
+script = ExtResource("1_vxl1t")
+health = 50.0
+damage = 5
+attackType = "Attack - Swing"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.952941, 0.0745098, 0.00392157, 1)
 rotation = -1.5708
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_t1fru")
+texture = ExtResource("2_37kot")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_t1fru")
