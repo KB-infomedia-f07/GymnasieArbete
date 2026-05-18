@@ -8,7 +8,7 @@ public partial class Attack : State
 	Timer attackCD;
 	public override void Enter()
     {
-		GD.Print("enter Attack");
+		// GD.Print("enter Attack");
 		if (player.chargeTime == 3)
         {
 			player.PlayAnimation(player.attackList[player.currentAttack + 1]);
@@ -22,7 +22,7 @@ public partial class Attack : State
 
     public override void Exit()
     {
-		GD.Print("exit Attack");
+		// GD.Print("exit Attack");
     }
 
 	public override void PhysicsUpdate(double delta)

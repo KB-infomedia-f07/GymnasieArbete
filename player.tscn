@@ -1,25 +1,32 @@
-[gd_scene load_steps=21 format=3 uid="uid://cdgbbxe4eq5cj"]
+[gd_scene load_steps=26 format=3 uid="uid://cdgbbxe4eq5cj"]
 
-[ext_resource type="Texture2D" uid="uid://dgxpoixrd3wmr" path="res://icon.svg" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://c0k1a77yet4l" path="res://Player.cs" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://cuvr1x81wt1nw" path="res://Sprites/Idle1.png" id="2_b26j0"]
 [ext_resource type="Script" uid="uid://lyrrct4tqyv7" path="res://StateMAchine/StateMachine.cs" id="3_sweqy"]
 [ext_resource type="Script" uid="uid://c4n6qgie73pbg" path="res://StateMAchine/States/Run.cs" id="4_2hs0m"]
 [ext_resource type="Script" uid="uid://d24kiflcebfpo" path="res://StateMAchine/States/Walk.cs" id="5_1jxqw"]
 [ext_resource type="Script" uid="uid://ddm12esfh4c6d" path="res://StateMAchine/States/Idle.cs" id="6_2hs0m"]
 [ext_resource type="Script" uid="uid://5343nrf68gok" path="res://StateMAchine/States/Attack.cs" id="7_1jxqw"]
 [ext_resource type="Script" uid="uid://ckhfr0dhm0vbi" path="res://StateMAchine/States/Stun.cs" id="8_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://dwa0cphijvs5n" path="res://Sprites/Punch1.png" id="9_ivps1"]
+[ext_resource type="Texture2D" uid="uid://dc0c17dh07aav" path="res://Sprites/Idle2.png" id="9_n7ghd"]
+[ext_resource type="Script" uid="uid://tq1cbihk36g6" path="res://StateMAchine/States/Dash.cs" id="9_urp6f"]
+[ext_resource type="Texture2D" uid="uid://c5e6l3h0arrwd" path="res://Sprites/Punch2.png" id="10_urp6f"]
+[ext_resource type="Texture2D" uid="uid://6mxp8d846drx" path="res://Sprites/Punch3.png" id="11_bwjto"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_onrkg"]
-radius = 64.1249
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b26j0"]
+radius = 36.0
+height = 120.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dw050"]
 size = Vector2(31, 42)
 
 [sub_resource type="Animation" id="Animation_1jxqw"]
 resource_name = "Attack - Fists"
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("Sprite2D:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -36,10 +43,60 @@ tracks/1/path = NodePath("WeaponHolder/MeleeArea/HurtBox:disabled")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
+"times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.166667, 0.3, 0.466667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("9_ivps1"), ExtResource("10_urp6f"), ExtResource("11_bwjto"), ExtResource("10_urp6f")]
+}
+
+[sub_resource type="Animation" id="Animation_urp6f"]
+resource_name = "Attack - FistsCharged"
+
+[sub_resource type="Animation" id="Animation_bwjto"]
+resource_name = "Attack - Kick"
+
+[sub_resource type="Animation" id="Animation_606se"]
+resource_name = "Attack - KickCharged"
+
+[sub_resource type="Animation" id="Animation_b26j0"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.184314, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:texture")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_b26j0"), ExtResource("9_n7ghd"), ExtResource("2_b26j0")]
 }
 
 [sub_resource type="Animation" id="Animation_dw050"]
@@ -68,22 +125,17 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
-
-[sub_resource type="Animation" id="Animation_b26j0"]
-resource_name = "Idle"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1, 2),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.184314, 1, 1), Color(1, 1, 1, 1)]
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_b26j0")]
 }
 
 [sub_resource type="Animation" id="Animation_n7ghd"]
@@ -91,7 +143,7 @@ resource_name = "Run"
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
-tracks/0/enabled = true
+tracks/0/enabled = false
 tracks/0/path = NodePath("Sprite2D:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
@@ -108,15 +160,6 @@ resource_name = "Stunned"
 [sub_resource type="Animation" id="Animation_ivps1"]
 resource_name = "Walk"
 
-[sub_resource type="Animation" id="Animation_urp6f"]
-resource_name = "Attack - FistsCharged"
-
-[sub_resource type="Animation" id="Animation_bwjto"]
-resource_name = "Attack - Kick"
-
-[sub_resource type="Animation" id="Animation_606se"]
-resource_name = "Attack - KickCharged"
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_b26j0"]
 _data = {
 &"Attack - Fists": SubResource("Animation_1jxqw"),
@@ -132,16 +175,18 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("stateMachine")]
 script = ExtResource("1_onrkg")
+healthMax = 100.0
 stateMachine = NodePath("StateMachine")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-rotation = -1.5708
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_4flbx")
+texture_filter = 1
+position = Vector2(18, 15)
+scale = Vector2(2, 2)
+texture = ExtResource("2_b26j0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 scale = Vector2(0.5, 0.5)
-shape = SubResource("CircleShape2D_onrkg")
+shape = SubResource("CapsuleShape2D_b26j0")
 
 [node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("initialState")]
 script = ExtResource("3_sweqy")
@@ -155,8 +200,9 @@ player = NodePath("../..")
 script = ExtResource("5_1jxqw")
 player = NodePath("../..")
 
-[node name="Idle" type="Node" parent="StateMachine"]
+[node name="Idle" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
 script = ExtResource("6_2hs0m")
+player = NodePath("../..")
 
 [node name="Attack" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
 script = ExtResource("7_1jxqw")
@@ -164,6 +210,10 @@ player = NodePath("../..")
 
 [node name="Stun" type="Node" parent="StateMachine"]
 script = ExtResource("8_n7ghd")
+
+[node name="Dash" type="Node" parent="StateMachine" node_paths=PackedStringArray("player")]
+script = ExtResource("9_urp6f")
+player = NodePath("../..")
 
 [node name="WeaponHolder" type="Node2D" parent="."]
 
@@ -173,7 +223,7 @@ position = Vector2(35, 0)
 [node name="MeleeArea" type="Area2D" parent="WeaponHolder"]
 
 [node name="HurtBox" type="CollisionShape2D" parent="WeaponHolder/MeleeArea"]
-position = Vector2(51, 0)
+position = Vector2(33, 0)
 shape = SubResource("RectangleShape2D_dw050")
 disabled = true
 debug_color = Color(1, 0.0141039, 0.00320243, 0.42)
@@ -183,8 +233,18 @@ libraries = {
 &"": SubResource("AnimationLibrary_b26j0")
 }
 
-[node name="RegenTimer" type="Timer" parent="."]
-wait_time = 3.0
+[node name="RegenCDTimer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+autostart = true
+
+[node name="RegenTicker" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="DashTimer" type="Timer" parent="."]
+one_shot = true
 
 [connection signal="body_entered" from="WeaponHolder/MeleeArea" to="." method="OnBodyEntered"]
 [connection signal="animation_finished" from="AnimationPlayer" to="StateMachine/Attack" method="OnAttackFinished"]

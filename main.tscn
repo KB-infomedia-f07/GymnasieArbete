@@ -3,5 +3,6 @@
 [ext_resource type="PackedScene" uid="uid://cawjwj7j6u33l" path="res://game.tscn" id="1_ig7tw"]
 
 [node name="Main" type="Node"]
+process_mode = 3
 
 [node name="Game" parent="." instance=ExtResource("1_ig7tw")]

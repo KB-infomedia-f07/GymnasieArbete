@@ -4,12 +4,14 @@ using System.Collections.Generic;
 
 public partial class Level : Node2D
 {
-	List<PackedScene> enemyScenes = new();
+	public List<PackedScene> enemyScenes = new();
 	string[] enemyNames;
-	Player player;
+	public Player player;
+	[Export]
+	public SpawnHandler spawnPointHandler;
 	Marker2D camPos;
 	Vector2 mousePos;
-	Vector2 distance;
+	public Vector2 distance;
 	[Export]
 	ColorRect camBounds;
 	Vector2 bottomRightCorner;
@@ -19,7 +21,7 @@ public partial class Level : Node2D
 		bottomRightCorner = camBounds.Position + camBounds.Size;
 		camPos = GetNode<Marker2D>("CamPosition");
 		player = GetNode<Player>("Player");
-		enemyNames = DirContents("res://GameTiles");
+		enemyNames = DirContents("res://Enemies/Scenes");
 		// Fetching all enemy scenes
 		for (int i = 0; i < enemyNames.Length; i++)
 		{
@@ -53,6 +55,10 @@ public partial class Level : Node2D
 			player.Rotation = angle;
         }
 	}
+	public Vector2 getDirectionVector()
+    {
+        return distance;
+    }
 
 	// Folder Checking Function
 	public string[] DirContents(string path)

@@ -7,7 +7,7 @@ public partial class EnemyScript : CharacterBody2D
 	[Export]
 	public int points;
 	[Export]
-	float health;
+	public float health;
 	[Export]
 	int damage;
 	[Export]
@@ -16,7 +16,7 @@ public partial class EnemyScript : CharacterBody2D
 	public float angularVelocity = (float)(Math.PI)/3;
 	public bool wandering = true; // If wandering
 	public bool isAttacking = false; // Currently attacking
-	public bool canAttack = true; // The posiibility of an attack
+	public bool canAttack = true; // The possibility of an attack
 	public bool playerInRange = false; // If player is still in range
 	float attackSpeed = 3.5f;
 	Player player;
@@ -61,7 +61,6 @@ public partial class EnemyScript : CharacterBody2D
 		angularVelocity = (float)(MathF.PI/3);
 		Speed = 50.0f;
 		Vector2 playerDirection = (player.GlobalPosition - GlobalPosition).Normalized();
-		//GD.Print(currentState);
 		switch (currentState)
 		{
 			case State.PLAYER_HIDDEN:
@@ -89,7 +88,6 @@ public partial class EnemyScript : CharacterBody2D
 				direction = playerDirection;
 				angularVelocity /= 2;
 				Speed = -(float)(Math.Round((player.GlobalPosition - GlobalPosition).Length()*4)/10);
-				GD.Print(Speed);
                 if (!isAttacking)
                 {
 					isAttacking = true;
@@ -122,12 +120,17 @@ public partial class EnemyScript : CharacterBody2D
 			WanderCD.WaitTime = rand.Next(1, 5);
 			WanderCD.Start(rand.Next(3,7));
 		}
+		if(currentState == State.STUNNED)
+        {
+            currentState = State.PLAYER_HIDDEN;
+        }
     }
 	// Attack Cooldown
 	public void OnAttackCDTimeout()
 	{
 		canAttack = true;
     }
+	// Sight area function
 	public void OnSightEntered(Node2D body)
     {
 		if(body is Player)
@@ -147,6 +150,7 @@ public partial class EnemyScript : CharacterBody2D
 			currentState = State.PLAYER_HIDDEN; 
         }
 	}
+	// Attack area function
 	public void OnAttackAreaEntered(Node2D body)
 	{
 		if(body is Player)
@@ -164,7 +168,7 @@ public partial class EnemyScript : CharacterBody2D
 			currentState = State.PLAYER_SEEN;
 		}
     }
-
+	// Hurt area function
 	public void OnHurtAreaEntered(Node2D body)
     {
         if(body is Player player)
@@ -203,10 +207,10 @@ public partial class EnemyScript : CharacterBody2D
 			//PlayAnimation("Idle");
         }
     }
+	// Damage taking function
 	public void TakeDamage(int damage)
     {
         health -= damage;
-		GD.Print($"D:{damage}, H:{health}");
 		if(health <= 0)
         {
             QueueFree();
@@ -215,5 +219,6 @@ public partial class EnemyScript : CharacterBody2D
 	public void Stun()
     {
         currentState = State.STUNNED;
+		WanderCD.Start();
     }
 }

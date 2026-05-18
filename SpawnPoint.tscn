@@ -2,5 +2,13 @@
 
 [ext_resource type="Script" uid="uid://b03kq8rt7aokt" path="res://SpawnPoint.cs" id="1_m6g4i"]
 
-[node name="SpawnPoint" type="Marker2D"]
+[node name="SpawnPoint" type="Marker2D" node_paths=PackedStringArray("timer")]
 script = ExtResource("1_m6g4i")
+timer = NodePath("SpawnTimer")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="OnSpawnTimerTimeout"]

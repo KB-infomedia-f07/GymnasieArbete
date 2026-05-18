@@ -1,17 +1,83 @@
-[gd_scene load_steps=13 format=3 uid="uid://dw2wwabaes2us"]
+[gd_scene load_steps=16 format=3 uid="uid://dw2wwabaes2us"]
 
 [ext_resource type="Script" uid="uid://cm70cdkwlqfus" path="res://Enemies/EnemyScript.cs" id="1_vxl1t"]
-[ext_resource type="Texture2D" uid="uid://dgxpoixrd3wmr" path="res://icon.svg" id="2_37kot"]
+[ext_resource type="Texture2D" uid="uid://cuvr1x81wt1nw" path="res://Sprites/Idle1.png" id="2_vxl1t"]
+[ext_resource type="Texture2D" uid="uid://dwa0cphijvs5n" path="res://Sprites/Punch1.png" id="3_21wuc"]
+[ext_resource type="Texture2D" uid="uid://c5e6l3h0arrwd" path="res://Sprites/Punch2.png" id="4_46yvg"]
+[ext_resource type="Texture2D" uid="uid://6mxp8d846drx" path="res://Sprites/Punch3.png" id="5_tnr04"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_t1fru"]
-radius = 31.3847
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_37kot"]
+radius = 17.0
+height = 66.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jgmyh"]
 radius = 400.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_unw8j"]
-radius = 29.0
-height = 86.0
+radius = 22.0
+height = 78.0
+
+[sub_resource type="Animation" id="Animation_jgmyh"]
+resource_name = "Attack - Lunge"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.49012e-08, 0.133333, 0.266667, 0.4, 0.533333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_21wuc"), ExtResource("4_46yvg"), ExtResource("5_tnr04"), ExtResource("4_46yvg"), ExtResource("3_21wuc")]
+}
+
+[sub_resource type="Animation" id="Animation_se8eh"]
+resource_name = "Attack - Strike"
+
+[sub_resource type="Animation" id="Animation_unw8j"]
+resource_name = "Attack - Swing"
+length = 0.7
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = false
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0.780742, 0.00184726, 0.940114, 1), Color(0.952941, 0.0745098, 0.00392157, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("DamageArea/HurtBox:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.133333, 0.266667, 0.4, 0.533333, 0.666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("3_21wuc"), ExtResource("4_46yvg"), ExtResource("5_tnr04"), ExtResource("4_46yvg"), ExtResource("3_21wuc"), ExtResource("2_vxl1t")]
+}
+
+[sub_resource type="Animation" id="Animation_0g5x4"]
+resource_name = "Attack - Throw"
 
 [sub_resource type="Animation" id="Animation_t1fru"]
 length = 0.001
@@ -39,42 +105,18 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
-
-[sub_resource type="Animation" id="Animation_jgmyh"]
-resource_name = "Attack - Lunge"
-
-[sub_resource type="Animation" id="Animation_se8eh"]
-resource_name = "Attack - Strike"
-
-[sub_resource type="Animation" id="Animation_unw8j"]
-resource_name = "Attack - Swing"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
-"update": 0,
-"values": [Color(0.780742, 0.00184726, 0.940114, 1), Color(0.952941, 0.0745098, 0.00392157, 1)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("DamageArea/HurtBox:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(1, 1),
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:texture")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false, true]
+"values": [ExtResource("2_vxl1t")]
 }
-
-[sub_resource type="Animation" id="Animation_0g5x4"]
-resource_name = "Attack - Throw"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jgmyh"]
 _data = {
@@ -90,20 +132,24 @@ size = Vector2(37, 60)
 
 [node name="Straggler" type="CharacterBody2D"]
 script = ExtResource("1_vxl1t")
+points = 30
 health = 50.0
-damage = 5
+damage = 10
 attackType = "Attack - Swing"
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 modulate = Color(0.952941, 0.0745098, 0.00392157, 1)
-rotation = -1.5708
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_37kot")
+texture_filter = 1
+position = Vector2(20, 17)
+scale = Vector2(2, 2)
+texture = ExtResource("2_vxl1t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("CircleShape2D_t1fru")
+position = Vector2(3, 0)
+shape = SubResource("CapsuleShape2D_37kot")
 
 [node name="Sight" type="Area2D" parent="."]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sight"]
 shape = SubResource("CircleShape2D_jgmyh")
@@ -119,7 +165,7 @@ one_shot = true
 [node name="Attack" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attack"]
-position = Vector2(29, 0)
+position = Vector2(22, 0)
 shape = SubResource("CapsuleShape2D_unw8j")
 debug_color = Color(0.600973, 0, 0.0736799, 0.42)
 
@@ -134,7 +180,7 @@ libraries = {
 [node name="DamageArea" type="Area2D" parent="."]
 
 [node name="HurtBox" type="CollisionShape2D" parent="DamageArea"]
-position = Vector2(58.5, 0)
+position = Vector2(53, 0)
 shape = SubResource("RectangleShape2D_unw8j")
 debug_color = Color(0.752392, 0.457969, 5.77569e-07, 0.42)
 

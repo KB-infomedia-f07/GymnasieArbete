@@ -18,13 +18,14 @@ public partial class AttackHandler : Area2D
     {
         hurtBox.Disabled = disabled;
     }
+    // Damaging function
 	public void OnBodyEntered(Node2D Body)
     {
 		Random rand = new();
         if(Body is EnemyScript Enemy)
         {
-            GD.Print("Hit");
 			Enemy.TakeDamage(10);
+            // Stun 
 			// if(rand.Next(1,4) == 1)
             // {
             //     Enemy.Stun();

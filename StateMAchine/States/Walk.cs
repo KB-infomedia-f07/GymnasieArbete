@@ -38,6 +38,19 @@ public partial class Walk : State
         {
             EmitSignal(State.SignalName.Transitioned, this, "Attack");
         }
+		
+		if (Input.IsActionJustPressed("Dash"))
+		{
+		if (!player.dashTimer.IsStopped())
+		{
+			
+			EmitSignal(State.SignalName.Transitioned, this, "Dash");
+		}
+		else
+		{
+			player.dashTimer.Start();
+		}
+		}
 
     }
 

@@ -1,24 +1,31 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 public partial class Player : CharacterBody2D
 {
 	public List<string> attackList = new();
 	public int currentAttack = 0;
+	public int points = 0;
 	public float Accel = 100.0f;
 	public double chargeTime = 0;
-	float healthMax = 200;
-	public float health = 200;
+	[Export]
+	public float healthMax;
+	public float health;
 	public float Limit = 0;
 	public float Speed = 0;
 	[Export]
 	public StateMachine stateMachine;
 	AnimationPlayer animationPlayer;
 	public Timer regenTimer;
+	Timer regenTicker;
+	public Timer dashTimer;
     public override void _Ready()
     {
-		regenTimer = GetNode<Timer>("RegenTimer");
+		dashTimer = GetNode<Timer>("DashTimer");
+		regenTicker = GetNode<Timer>("RegenTicker");
+		regenTimer = GetNode<Timer>("RegenCDTimer");
 		animationPlayer = GetNode<AnimationPlayer>("AnimationPlayer");
 		foreach(string anim in animationPlayer.GetAnimationList())
         {
@@ -29,13 +36,13 @@ public partial class Player : CharacterBody2D
         }
 		foreach(string str in attackList)
         {
-            GD.Print($"{str}:{currentAttack}");
 			currentAttack ++;
         }
 		currentAttack = 0;
+		health = healthMax;
     }
 
-    public override void _PhysicsProcess(double delta)
+    public override void  _PhysicsProcess(double delta)
 	{
 		// Movement mechanics (WASD or arrow keys)
 		if (Input.IsActionPressed("Move"))
@@ -57,9 +64,10 @@ public partial class Player : CharacterBody2D
 			}
 		}
 		// Health regen
-		if(health < healthMax && regenTimer.IsStopped())
+		if(health < healthMax && regenTimer.IsStopped() && regenTicker.IsStopped())
         {
-            health += healthMax/30;
+            health += (float)Math.Round(healthMax/3)/10;
+			regenTicker.Start();
         }
 		if(health > healthMax)
         {
@@ -83,6 +91,7 @@ public partial class Player : CharacterBody2D
 			animationPlayer.Play(aName);
 		}
 	}
+	// Animation queuing function
 	public void QueueAnimation(string aName)
     {
         if(animationPlayer != null)
@@ -90,12 +99,6 @@ public partial class Player : CharacterBody2D
             animationPlayer.Queue(aName);
         }
     }
-	// Attack function
-	// public void Attack()
-    // {
-    //     attackCD.Start();
-	// 	PlayAnimation(attackList[currentAttack]);
-    // }
 	// Damage function
 	public void TakeDamage(int damage)
     {
@@ -105,7 +108,7 @@ public partial class Player : CharacterBody2D
 	// Stun function
 	public void Stun()
     {
-        
+        // STUN
     }
 	// When attack body entered
 	public void OnBodyEntered(Node2D Body)
@@ -113,9 +116,12 @@ public partial class Player : CharacterBody2D
 		Random rand = new();
         if(Body is EnemyScript Enemy)
         {
-            GD.Print("Hit");
 			// Multiplying damage based on charge time
 			Enemy.TakeDamage((int)Math.Round(10*Math.Pow(1.2,chargeTime)));
+			if(Enemy.health <= 0)
+            {
+                points += Enemy.points;
+            }
 
 
 			// Stunning randomly based on attack type
@@ -127,6 +133,8 @@ public partial class Player : CharacterBody2D
                 Enemy.Stun();
             }
         }
+		// Halts regen in combat
+		regenTimer.Start();
     }
 
 

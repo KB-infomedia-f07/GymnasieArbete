@@ -1,11 +1,177 @@
 [gd_scene load_steps=3 format=3 uid="uid://cawjwj7j6u33l"]
 
-[ext_resource type="PackedScene" uid="uid://bs0td0mdtdssg" path="res://level.tscn" id="1_80nbo"]
 [ext_resource type="Script" uid="uid://cu46l7yi504y8" path="res://Game.cs" id="1_e2o6t"]
+[ext_resource type="PackedScene" uid="uid://bqmpvholes015" path="res://Levels/level1.tscn" id="2_e2o6t"]
 
-[node name="Game" type="Node"]
+[node name="Game" type="Node" node_paths=PackedStringArray("healthRect", "healthText", "pointsText", "waveText", "level", "gameUI", "deathUI", "achieveText", "deathPoints", "deathHiScore")]
+process_mode = 3
 script = ExtResource("1_e2o6t")
+healthRect = NodePath("GameUI/Grid/HealthBar/HealthRect")
+healthText = NodePath("GameUI/Grid/HealthBar/HealthText")
+pointsText = NodePath("GameUI/Grid/PointsBar/PointsText")
+waveText = NodePath("GameUI/Grid/WaveBar/WaveText")
+level = NodePath("LevelManager/Level")
+gameUI = NodePath("GameUI")
+deathUI = NodePath("DeathUI")
+achieveText = NodePath("DeathUI/VBoxContainer/AchieveText")
+deathPoints = NodePath("DeathUI/VBoxContainer/GridContainer/Score")
+deathHiScore = NodePath("DeathUI/VBoxContainer/GridContainer/HiScore")
 
 [node name="LevelManager" type="Node" parent="."]
 
-[node name="Level" parent="LevelManager" instance=ExtResource("1_80nbo")]
+[node name="Level" parent="LevelManager" instance=ExtResource("2_e2o6t")]
+process_mode = 1
+
+[node name="GameUI" type="CanvasLayer" parent="."]
+
+[node name="Grid" type="GridContainer" parent="GameUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3
+
+[node name="HealthBar" type="ColorRect" parent="GameUI/Grid"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+color = Color(0.222382, 0.222382, 0.222382, 0.768627)
+
+[node name="HealthRect" type="ColorRect" parent="GameUI/Grid/HealthBar"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 0
+offset_left = 2.3
+offset_top = 2.5
+offset_right = 287.3
+offset_bottom = 37.5
+size_flags_horizontal = 3
+size_flags_vertical = 10
+color = Color(0.511852, 0, 0.0592276, 1)
+
+[node name="HealthText" type="RichTextLabel" parent="GameUI/Grid/HealthBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "200/200"
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PointsBar" type="ColorRect" parent="GameUI/Grid"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 10
+color = Color(0.222382, 0.222382, 0.222382, 0.768627)
+
+[node name="PointsText" type="RichTextLabel" parent="GameUI/Grid/PointsBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Points: "
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveBar" type="ColorRect" parent="GameUI/Grid"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 2
+color = Color(0.222382, 0.222382, 0.222382, 0.768627)
+
+[node name="WaveText" type="RichTextLabel" parent="GameUI/Grid/WaveBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Wave: "
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DeathUI" type="CanvasLayer" parent="."]
+layer = 0
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="DeathUI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+color = Color(0.509804, 0, 0.141176, 0.305882)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathUI"]
+custom_minimum_size = Vector2(250, 150)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="DeathText" type="RichTextLabel" parent="DeathUI/VBoxContainer"]
+layout_mode = 2
+text = "You died!"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="DeathUI/VBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="Score" type="RichTextLabel" parent="DeathUI/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Score: "
+fit_content = true
+autowrap_mode = 0
+
+[node name="HiScore" type="RichTextLabel" parent="DeathUI/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "High Score:
+"
+fit_content = true
+autowrap_mode = 0
+
+[node name="AchieveText" type="RichTextLabel" parent="DeathUI/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "New High Score!!!!"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="DeathUI/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 10
+text = "Restart"
+
+[node name="DataResetButton" type="Button" parent="DeathUI/VBoxContainer"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+size_flags_vertical = 10
+text = "Reset data"
+
+[connection signal="pressed" from="DeathUI/VBoxContainer/RestartButton" to="." method="OnRestartPressed"]
+[connection signal="pressed" from="DeathUI/VBoxContainer/DataResetButton" to="." method="OnDataResetPressed"]

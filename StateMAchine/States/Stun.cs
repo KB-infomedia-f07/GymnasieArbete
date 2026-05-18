@@ -7,7 +7,7 @@ public partial class Stun : State
 	Player player;
 	public override void Enter()
     {
-		GD.Print("Stun");
+		// GD.Print("Stun");
 		player.PlayAnimation("Stun");
 		// player.QueueAnimation("Idle");
 		
@@ -15,7 +15,7 @@ public partial class Stun : State
 
     public override void Exit()
     {
-		GD.Print("Not Stun");
+		// GD.Print("Not Stun");
     }
 
 	public override void PhysicsUpdate(double delta)
